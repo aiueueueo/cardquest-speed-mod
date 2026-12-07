@@ -1,0 +1,6 @@
+root = true
+
+# Windows PowerShell 5.1は、BOMのない.ps1をシステムの文字コード（日本語環境ではShift_JIS）として読む。
+[*.ps1]
+charset = utf-8-bom
+end_of_line = crlf

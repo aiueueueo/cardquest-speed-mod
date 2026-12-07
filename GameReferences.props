@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <GameDirectory Condition="'$(GameDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Card Quest</GameDirectory>
+    <ManagedDirectory>$(GameDirectory)\Card Quest_Data\Managed</ManagedDirectory>
+    <BepInExDirectory>$(GameDirectory)\BepInEx\core</BepInExDirectory>
+  </PropertyGroup>
+  <!-- どれもゲームとBepInExに入っているので、出力にコピーしない（Private=false）。 -->
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(BepInExDirectory)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExDirectory)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDirectory)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDirectory)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(BepInExDirectory)\BepInEx.dll')" Text="BepInEx 5 が見つかりません。-p:GameDirectory=ゲームの絶対パス を指定してください。" />
+    <Error Condition="!Exists('$(ManagedDirectory)\UnityEngine.CoreModule.dll')" Text="Card Quest の Managed DLL が見つかりません。-p:GameDirectory=ゲームの絶対パス を指定してください。" />
+  </Target>
+</Project>
